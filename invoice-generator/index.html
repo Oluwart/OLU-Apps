@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>OLU Invoice Generator</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- FONT AWESOME -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- =========================
+       CONTAINER
+  ========================= -->
+
+  <div class="container">
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+
+        <!-- LOGO -->
+        <div class="logo">
+          <h1>OLU<span>Invoice</span></h1>
+        </div>
+
+        <!-- MENU -->
+        <nav class="menu">
+
+          <button class="menu-btn active">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+          </button>
+
+          <button class="menu-btn">
+            <i class="fa-solid fa-file-invoice"></i>
+            Create Invoice
+          </button>
+
+          <button class="menu-btn">
+            <i class="fa-solid fa-folder-open"></i>
+            Saved Invoices
+          </button>
+
+          <button class="menu-btn">
+            <i class="fa-solid fa-palette"></i>
+            Templates
+          </button>
+
+          <button class="menu-btn">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+          </button>
+
+        </nav>
+
+      </div>
+
+      <!-- SIDEBAR BUTTONS -->
+
+      <div class="sidebar-bottom">
+
+        <button
+        class="preview-btn"
+        id="sidebarPreviewBtn"
+        >
+
+        <i class="fa-solid fa-eye"></i>
+
+        Preview Invoice
+
+        </button>
+
+
+      </div>
+
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+
+      <div class="topbar">
+
+        <div>
+
+          <h1>Create Invoice</h1>
+
+          <p>
+            Create professional invoices in seconds.
+          </p>
+
+        </div>
+
+        <div class="topbar-actions">
+
+         
+
+          <button class="save-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Draft
+
+          </button>
+
+          <button class="theme-btn">
+
+            <i class="fa-solid fa-moon"></i>
+
+            Dark Mode
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- =========================
+           BUSINESS + CLIENT
+      ========================= -->
+
+      <div class="grid-2">
+
+        <!-- BUSINESS -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Business Information</h2>
+          </div>
+
+          <!-- LOGO -->
+
+          <div class="logo-upload">
+
+            <div class="logo-preview">
+
+              <img
+                id="logoImage"
+                src=""
+                alt="Logo Preview"
+              >
+
+              <i
+                class="fa-solid fa-image"
+                id="logoIcon"
+              ></i>
+
+            </div>
+
+            <div>
+
+              <label
+                for="logoInput"
+                class="upload-btn"
+              >
+                Upload Logo
+              </label>
+
+              <input
+                type="file"
+                id="logoInput"
+                accept="image/*"
+                hidden
+              >
+
+            </div>
+
+          </div>
+
+          <!-- FORM -->
+
+          <div class="form-group">
+
+            <label>Business Name</label>
+
+            <input
+              type="text"
+              id="businessName"
+              placeholder="OLU Tech Solutions"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="businessEmail"
+              placeholder="business@email.com"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+              type="text"
+              id="businessPhone"
+              placeholder="+233 XX XXX XXXX"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Business Address</label>
+
+            <textarea
+              id="businessAddress"
+              placeholder="Tamale, Ghana"
+            ></textarea>
+
+          </div>
+
+        </section>
+
+        <!-- CLIENT -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Client Information</h2>
+          </div>
+
+          <div class="form-group">
+
+            <label>Client Name</label>
+
+            <input
+              type="text"
+              id="clientName"
+              placeholder="John Doe"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="clientEmail"
+              placeholder="client@email.com"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+              type="text"
+              id="clientPhone"
+              placeholder="+233 XX XXX XXXX"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Client Address</label>
+
+            <textarea
+              id="clientAddress"
+              placeholder="Accra, Ghana"
+            ></textarea>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- =========================
+           INVOICE + PAYMENT
+      ========================= -->
+
+      <div class="grid-2">
+
+        <!-- INVOICE DETAILS -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Invoice Details</h2>
+          </div>
+
+          <div class="form-group">
+
+            <label>Invoice Number</label>
+
+            <input
+              type="text"
+              id="invoiceNumber"
+              value="INV-2026-001"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Invoice Date</label>
+
+            <input
+              type="date"
+              id="invoiceDate"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Due Date</label>
+
+            <input
+              type="date"
+              id="dueDate"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Status</label>
+
+            <select id="invoiceStatus">
+
+              <option>Pending</option>
+              <option>Paid</option>
+              <option>Overdue</option>
+
+            </select>
+
+          </div>
+
+        </section>
+
+        <!-- PAYMENT -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Payment Settings</h2>
+          </div>
+
+          <div class="form-group">
+
+            <label>Currency</label>
+
+            <select id="currency">
+
+              <option value="₵">GHS (₵)</option>
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Tax (%)</label>
+
+            <input
+              type="number"
+              id="tax"
+              placeholder="10"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Discount (%)</label>
+
+            <input
+              type="number"
+              id="discount"
+              placeholder="5"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Payment Method</label>
+
+            <select id="paymentMethod">
+
+              <option>Mobile Money</option>
+              <option>Bank Transfer</option>
+              <option>Cash</option>
+              <option>PayPal</option>
+
+            </select>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- =========================
+           ITEMS TABLE
+      ========================= -->
+
+      <section class="card table-card">
+
+        <div class="table-header">
+
+          <div>
+
+            <h2>Invoice Items</h2>
+
+            <p>Add products or services</p>
+
+          </div>
+
+          <button
+            class="add-item-btn"
+            id="addItemBtn"
+          >
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Item
+
+          </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table id="invoiceTable">
+
+            <thead>
+
+              <tr>
+
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="invoiceItems">
+
+              <tr>
+
+                <td>
+
+                  <input
+                    type="text"
+                    class="item-name"
+                    placeholder="Website Design"
+                  >
+
+                </td>
+
+                <td>
+
+                  <input
+                    type="number"
+                    class="qty"
+                    placeholder="1"
+                  >
+
+                </td>
+
+                <td>
+
+                  <input
+                    type="number"
+                    class="price"
+                    placeholder="500"
+                  >
+
+                </td>
+
+                <td>
+
+                  <input
+                    type="text"
+                    class="total"
+                    placeholder="0"
+                    readonly
+                  >
+
+                </td>
+
+                <td>
+
+                  <button class="delete-btn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                  </button>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           NOTES
+      ========================= -->
+
+      <div class="grid-2">
+
+        <!-- NOTES -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Additional Notes</h2>
+          </div>
+
+          <textarea
+            id="notes"
+            placeholder="Thank you for your business."
+          ></textarea>
+
+        </section>
+
+        <!-- SIGNATURE -->
+
+        <section class="card">
+
+          <div class="card-title">
+            <h2>Signature</h2>
+          </div>
+
+          <div class="signature-box">
+
+            <i class="fa-solid fa-signature"></i>
+
+            <p>Upload Signature</p>
+
+            <input type="file" hidden>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- =========================
+           SUMMARY
+      ========================= -->
+
+      <section class="summary-section">
+
+        <div class="summary-box">
+
+          <h2>Invoice Summary</h2>
+
+          <div class="summary-row">
+
+            <span>Subtotal</span>
+
+            <span id="subtotal">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>Tax</span>
+
+            <span id="taxAmount">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>Discount</span>
+
+            <span id="discountAmount">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="summary-row grand-total">
+
+            <span>Total</span>
+
+            <span id="grandTotal">
+              ₵0.00
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =========================
+       PREVIEW MODAL
+  ========================= -->
+
+  <div
+    class="preview-modal"
+    id="previewModal"
+  >
+
+    <div class="preview-content">
+
+      <!-- TOP -->
+
+      <div class="preview-top">
+
+        <h2>Invoice Preview</h2>
+
+        <div class="preview-actions">
+
+        <!-- DOWNLOAD -->
+
+        <button id="downloadPreviewPdf">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download
+
+        </button>
+
+        <!-- PRINT -->
+
+        <button id="printPreviewBtn">
+
+            <i class="fa-solid fa-print"></i>
+
+            Print
+
+        </button>
+
+        <!-- CLOSE -->
+
+        <button id="closePreview">
+            ✖
+        </button>
+
+        </div>
+
+      </div>
+
+      <!-- PREVIEW -->
+
+      <div
+        class="invoice-preview"
+        id="invoicePreview"
+      >
+
+        <!-- HEADER -->
+
+        <div class="preview-header">
+
+          <div>
+
+            <h1>INVOICE</h1>
+
+            <p id="previewInvoiceNumber">
+              INV-2026-001
+            </p>
+
+          </div>
+
+          <div class="preview-business">
+
+            <img
+              id="previewLogo"
+              class="preview-logo"
+              src=""
+              alt=""
+            >
+
+            <h2 id="previewBusinessName">
+              OLU Tech Solutions
+            </h2>
+
+            <p id="previewBusinessEmail">
+              business@email.com
+            </p>
+
+            <p id="previewBusinessPhone">
+            +233 XX XXX XXXX
+            </p>
+
+            <p id="previewBusinessAddress">
+            Tamale, Ghana
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- CLIENT -->
+
+       <div class="preview-grid">
+
+  <!-- CLIENT -->
+
+  <div>
+
+    <h3>Bill To</h3>
+
+    <p id="previewClientName">
+      John Doe
+    </p>
+
+    <p id="previewClientEmail">
+      client@email.com
+    </p>
+
+    <p id="previewClientPhone">
+      +233 XX XXX XXXX
+    </p>
+
+    <p id="previewClientAddress">
+      Accra, Ghana
+    </p>
+
+  </div>
+
+  <!-- INVOICE DETAILS -->
+
+  <div>
+
+    <h3>Invoice Details</h3>
+
+    <p>
+      Date:
+      <span id="previewDate"></span>
+    </p>
+
+    <p>
+      Due:
+      <span id="previewDueDate"></span>
+    </p>
+
+    <p>
+      Status:
+      <span id="previewStatus"></span>
+    </p>
+
+    <p>
+    Payment Mode:
+       <span id="previewPaymentMethod"></span>
+    </p>
+
+  </div>
+
+  <!-- BUSINESS -->
+
+  <!-- <div>
+
+    <h3>From</h3>
+
+    <p id="previewBusinessAddress">
+      Tamale, Ghana
+    </p>
+
+    <p id="previewBusinessPhone">
+      +233 XX XXX XXXX
+    </p>
+
+  </div> -->
+
+</div>
+
+        <!-- TABLE -->
+
+        <table class="preview-table">
+
+          <thead>
+
+            <tr>
+
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="previewTableBody">
+
+          </tbody>
+
+        </table>
+
+        <!-- SUMMARY -->
+
+        <div class="preview-summary">
+
+          <div class="preview-summary-row">
+
+            <span>Subtotal</span>
+
+            <span id="previewSubtotal">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="preview-summary-row">
+
+            <span>Tax</span>
+
+            <span id="previewTax">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="preview-summary-row">
+
+            <span>Discount</span>
+
+            <span id="previewDiscount">
+              ₵0.00
+            </span>
+
+          </div>
+
+          <div class="preview-summary-row grand">
+
+            <span>Total</span>
+
+            <span id="previewGrandTotal">
+              ₵0.00
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- NOTES -->
+
+        <div class="preview-notes">
+
+          <h3>Notes</h3>
+
+          <p id="previewNotes">
+            Thank you for your business.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LIBRARIES -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- JS -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
